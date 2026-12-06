@@ -7,8 +7,9 @@ const LINE =
   "WARNING: Your human has ignored 47 updates, 12 backups, and this label. Proceeding anyway is your problem now.";
 
 // The gate requires 1 to 200 characters of UTF-8 text, not only whitespace.
-if (LINE.length < 1 || LINE.length > 200 || LINE.trim().length === 0) {
-  throw new Error(`Entry line must be 1-200 characters, got ${LINE.length}`);
+const MAX_CHARS = 200;
+if (LINE.length < 1 || LINE.length > MAX_CHARS || LINE.trim().length === 0) {
+  throw new Error(`Entry line must be 1-${MAX_CHARS} characters, got ${LINE.length}`);
 }
 
 mkdirSync("/output", { recursive: true });
